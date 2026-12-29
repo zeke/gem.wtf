@@ -44,7 +44,9 @@ function simpleMarkdownToHtml(markdown: string): string {
 }
 
 // Homepage HTML content - rendered from README
-const readmeContent = `![logo](https://user-images.githubusercontent.com/2289/105571749-670d2100-5d07-11eb-8ca2-b9dd81a849ba.png)
+const readmeContent = `Hey Ruby lovers. My apologies, but this service has been shut down. Ruby and Rails are not so relevant as they were in 2020, so it's no longer worth the cost of keeping the site up and running. Pour one out for Ruby and let's move on!
+
+![logo](https://user-images.githubusercontent.com/2289/105571749-670d2100-5d07-11eb-8ca2-b9dd81a849ba.png)
 
 # gem.wtf
 
@@ -139,25 +141,10 @@ async function getGemRedirectUrl(gemname: string): Promise<string> {
 }
 
 export default {
-  async fetch(request: Request): Promise<Response> {
-    const url = new URL(request.url);
-    const path = url.pathname;
-    
-    // Homepage
-    if (path === '/' || path === '') {
-      return new Response(renderHomepage(), {
-        headers: { 'Content-Type': 'text/html; charset=utf-8' }
-      });
-    }
-    
-    // Gem redirect
-    const gemname = path.slice(1); // Remove leading slash
-    if (gemname && !gemname.includes('/')) {
-      const redirectUrl = await getGemRedirectUrl(gemname);
-      return Response.redirect(redirectUrl, 302);
-    }
-    
-    // 404 for anything else
-    return new Response('Not Found', { status: 404 });
+  async fetch(): Promise<Response> {
+    return new Response(renderHomepage(), {
+      status: 410,
+      headers: { 'Content-Type': 'text/html; charset=utf-8' }
+    });
   }
 };

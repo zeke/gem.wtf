@@ -1,3 +1,5 @@
+> Hey Ruby lovers. My apologies, but this service has been shut down. Ruby and Rails are not so relevant as they were in 2020, so it's no longer worth the cost of keeping the site up and running. Pour one out for Ruby and let's move on!
+
 ![logo](https://user-images.githubusercontent.com/2289/105571749-670d2100-5d07-11eb-8ca2-b9dd81a849ba.png)
 
 # gem.wtf
